@@ -22,8 +22,7 @@ int main(int argc, char **argv) {
         }
     } else {
         std::ostringstream stream;
-        stream << std::cin.rdbuf();
-        std::cout << argc << "!\n";
+        stream << std::cin.rdbuf();      
         for (unsigned char ch : std::views::all(stream.str())) {
             std::cout << "0x" << std::format("{:02X}", ch) << " ";
         }
