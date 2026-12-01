@@ -9,8 +9,9 @@ add_executable(scramble scramble.cpp)
 add_executable(rev-text rev.cpp)
 add_executable(switch-case switch_case.cpp)
 add_executable(to-hex tohex.cpp)
+add_executable(output-text output-text.cpp)
 include(GNUInstallDirs)
-install(TARGETS twist-app scramble rev-text switch-case to-hex
+install(TARGETS twist-app scramble rev-text switch-case to-hex output-text
     RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
 )
 
