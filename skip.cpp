@@ -1,5 +1,5 @@
-#include<iostream>
-#include<string>
+#include <iostream>
+#include <string>
 
 void streamSkipSpace(std::istream &in, std::ostream &out) {
     char ch = '\0';
