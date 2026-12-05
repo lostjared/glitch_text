@@ -20,11 +20,8 @@ std::optional<unsigned int> unhex(const std::string &text) {
 }
 
 int main(void) {
-    std::ostringstream stream;
-    stream << std::cin.rdbuf();
-    std::istringstream text{stream.str()};
     std::string token;
-    while (text >> token) {
+    while (std::cin >> token) {
         auto undo = unhex(token);
         if (undo) {
             std::cout << static_cast<char>(*undo);
