@@ -3,17 +3,16 @@
 #include <iostream>
 #include <ranges>
 #include <sstream>
+#include <string>
+#include <string_view>
+
 std::string twistCase(bool start, std::string_view data) {
     std::string text;
     text.reserve(data.size());
-    bool lead = start;
-    for (auto it = data.begin(); it != data.end(); ++it) {
-        if (!lead)
-            text += tolower(static_cast<unsigned char>(*it));
-        else
-            text += toupper(static_cast<unsigned char>(*it));
-        if (isalpha(static_cast<unsigned char>(*it)))
-            lead = !lead;
+    for (unsigned char ch : data) {
+	text += static_cast<char>(start ? std::toupper(ch) : std::tolower(ch));
+    if(std::isalpha(ch))
+	    start = !start;	    
     }
     return text;
 }
@@ -46,7 +45,6 @@ int main(int argc, char **argv) {
         return EXIT_SUCCESS;
     }
 
-    bool start = arg == "--upper" ? true : false;
-    std::cout << twistCase(start, stream.str());
+    std::cout << twistCase(arg == "--upper", stream.str());
     return EXIT_SUCCESS;
 }
