@@ -66,6 +66,8 @@ std::vector<std::string> split_words(std::istream &in) {
 }
 
 int main(int argc, char **argv) {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
     if (argc != 3) {
         std::cerr << "Use: " << argv[0] << " --upper delay" << std::endl;
         std::cerr << "Or: " << argv[0] << " --lower delay" << std::endl;

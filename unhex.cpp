@@ -20,6 +20,8 @@ std::optional<unsigned int> unhex(const std::string &text) {
 }
 
 int main(void) {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
     std::string token;
     while (std::cin >> token) {
         auto undo = unhex(token);

@@ -27,6 +27,8 @@ template <typename F> void apply_case_stream(std::istream &in, std::ostream &out
 }
 
 int main(int argc, char **argv) {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
     if (argc != 2) {
         std::cerr << "use: --upper/--lower/--lcase/--ucase" << std::endl;
         return EXIT_FAILURE;

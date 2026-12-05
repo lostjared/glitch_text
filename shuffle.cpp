@@ -30,6 +30,8 @@ std::generator<std::string> split_words(std::istream &in) {
 }
 
 int main(void) {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
     auto words = split_words(std::cin) | std::ranges::to<std::vector<std::string>>();
     std::random_device rd;
     std::mt19937 rng(rd());

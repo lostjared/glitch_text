@@ -6,6 +6,8 @@
 #include <string>
 
 int main(int argc, char **argv) {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
     if (argc == 2) {
         if (std::string(argv[1]) == "--cpp") {
             std::ostringstream stream;

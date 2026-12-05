@@ -40,6 +40,8 @@ void split_words(std::istream &in) {
 }
 
 int main(int argc, char **argv) {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
     split_words(std::cin);
     return EXIT_SUCCESS;
 }
