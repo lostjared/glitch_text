@@ -18,13 +18,12 @@ std::string twistCase(bool start, std::string_view data) {
     return text;
 }
 
-template<typename F>
-std::string apply_case(const std::string &text, F f) {
-	std::string out_text;
-	for(const auto &ch : text) {
-		out_text += f(static_cast<unsigned char>(ch));
-	}
-	return out_text;
+template <typename F> std::string apply_case(const std::string &text, F f) {
+    std::string out_text;
+    for (const auto &ch : text) {
+        out_text += f(static_cast<unsigned char>(ch));
+    }
+    return out_text;
 }
 
 int main(int argc, char **argv) {
@@ -40,15 +39,15 @@ int main(int argc, char **argv) {
 
     std::ostringstream stream;
     stream << std::cin.rdbuf();
- 
-    if(arg == "--lcase") {
-	    std::cout << apply_case(stream.str(), tolower);
-	    return EXIT_SUCCESS;
+
+    if (arg == "--lcase") {
+        std::cout << apply_case(stream.str(), tolower);
+        return EXIT_SUCCESS;
     }
- 
-    if(arg == "--ucase") {
-	    std::cout << apply_case(stream.str(), toupper);
-	    return EXIT_SUCCESS;
+
+    if (arg == "--ucase") {
+        std::cout << apply_case(stream.str(), toupper);
+        return EXIT_SUCCESS;
     }
 
     bool start = arg == "--upper" ? true : false;
