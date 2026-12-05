@@ -7,13 +7,14 @@
 #include <string>
 #include <vector>
 
-std::vector<std::string> split_words(std::string_view words) {
-    std::vector<std::string> v;
+std::vector<std::string> split_words(std::istream &in) {
     std::string word;
-    for (auto it = words.begin(); it != words.end(); ++it) {
-        unsigned char ch = static_cast<unsigned char>(*it);
+    std::vector<std::string> v;
+    char c;
+    while (in.get(c)) {
+        unsigned char ch = static_cast<unsigned char>(c);
         if (isalpha(ch) || isdigit(ch)) {
-            word += *it;
+            word += ch;
         } else {
             if (word.length() > 0) {
                 v.push_back(word);
@@ -23,22 +24,16 @@ std::vector<std::string> split_words(std::string_view words) {
     }
     if (!word.empty()) {
         v.push_back(word);
-        word.clear();
     }
     return v;
 }
 
 int main(void) {
-    std::ostringstream stream;
-    stream << std::cin.rdbuf();
-    std::string text = stream.str();
-    if (text.empty())
-        return EXIT_SUCCESS;
-    auto words = split_words(text);
+    auto words = split_words(std::cin);
     std::random_device rd;
     std::mt19937 rng(rd());
     std::ranges::shuffle(words, rng);
-    for (auto &i : std::views::all(words)) {
+    for (auto &i : words) {
         std::cout << i << " ";
     }
     std::cout << std::endl;
