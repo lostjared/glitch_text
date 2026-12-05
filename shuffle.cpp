@@ -6,8 +6,10 @@
 #include <sstream>
 #include <string>
 #include <vector>
+#include <generator>
+#include <iterator>
 
-std::vector<std::string> split_words(std::istream &in) {
+std::generator<std::string> split_words(std::istream &in) {
     std::string word;
     std::vector<std::string> v;
     char c;
@@ -17,23 +19,22 @@ std::vector<std::string> split_words(std::istream &in) {
             word += ch;
         } else {
             if (word.length() > 0) {
-                v.push_back(word);
+                co_yield word;
                 word.clear();
             }
         }
     }
     if (!word.empty()) {
-        v.push_back(word);
+        co_yield word;
     }
-    return v;
 }
 
 int main(void) {
-    auto words = split_words(std::cin);
+    auto words = split_words(std::cin) | std::ranges::to<std::vector<std::string>>();
     std::random_device rd;
     std::mt19937 rng(rd());
     std::ranges::shuffle(words, rng);
-    for (auto &i : words) {
+    for (const auto &i : words) {
         std::cout << i << " ";
     }
     std::cout << std::endl;
