@@ -1,9 +1,9 @@
+#include <algorithm>
 #include <cctype>
 #include <cstdlib>
 #include <iostream>
-#include <ranges>
-#include <algorithm>
 #include <iterator>
+#include <ranges>
 #include <string>
 #include <string_view>
 
@@ -16,7 +16,6 @@ void twistCase(bool start, std::istream &in, std::ostream &out) {
             start = !start;
     }
 }
-
 
 template <typename F> void apply_case_stream(std::istream &in, std::ostream &out, F f) {
     auto chars = std::ranges::subrange(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>());

@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <cctype>
 #include <cstdlib>
 #include <generator>
 #include <iostream>
@@ -6,7 +7,6 @@
 #include <random>
 #include <ranges>
 #include <string>
-#include <cctype>
 
 std::random_device rd;
 std::mt19937 gen(rd());
