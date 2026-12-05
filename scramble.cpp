@@ -12,52 +12,34 @@ std::random_device rd;
 std::mt19937 gen(rd());
 
 std::string shuffle_word(std::string_view value) {
-    std::string text;
-    if (value.length() < 4)
-        text = value;
-    else {
-        char c1 = value[0];
-        char c2 = value.back();
-        std::string v = std::string(value);
-        std::string temp = v.substr(1, value.length() - 2);
-        std::ranges::shuffle(temp, gen);
-        std::string word;
-        word += c1;
-        word += temp;
-        word += c2;
-        text = word;
+    std::string text{value};
+    if (text.length() >= 4) {
+        auto m = std::ranges::subrange(text.begin() + 1, text.end() - 1);
+        std::ranges::shuffle(m, gen);
     }
     return text;
 }
 
-std::vector<std::string> split_words(std::string_view words) {
-    std::vector<std::string> v;
+void split_words(std::istream &in) {
     std::string word;
-    for (auto it = words.begin(); it != words.end(); ++it) {
-        unsigned char ch = static_cast<unsigned char>(*it);
+    char c;
+    while (in.get(c)) {
+        unsigned char ch = static_cast<unsigned char>(c);
         if (isalpha(ch) || isdigit(ch)) {
-            word += *it;
+            word += ch;
         } else {
             if (word.length() > 0) {
-                v.push_back(shuffle_word(word));
+                std::cout << shuffle_word(word) << " ";
                 word.clear();
             }
         }
     }
     if (!word.empty()) {
-        v.push_back(shuffle_word(word));
-        word.clear();
+        std::cout << shuffle_word(word) << std::endl;
     }
-    return v;
 }
 
 int main(int argc, char **argv) {
-    std::ostringstream stream;
-    stream << std::cin.rdbuf();
-    std::vector<std::string> words = split_words(stream.str());
-    for (const auto &i : words) {
-        std::cout << i << " ";
-    }
-    std::cout << std::endl;
+    split_words(std::cin);
     return EXIT_SUCCESS;
 }
