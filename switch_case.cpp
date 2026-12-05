@@ -10,9 +10,9 @@ std::string twistCase(bool start, std::string_view data) {
     std::string text;
     text.reserve(data.size());
     for (unsigned char ch : data) {
-	text += static_cast<char>(start ? std::toupper(ch) : std::tolower(ch));
-    if(std::isalpha(ch))
-	    start = !start;	    
+        text += static_cast<char>(start ? std::toupper(ch) : std::tolower(ch));
+        if (std::isalpha(ch))
+            start = !start;
     }
     return text;
 }
@@ -26,7 +26,7 @@ int main(int argc, char **argv) {
         std::cerr << "use: --upper/--lower/--lcase/--ucase" << std::endl;
         return EXIT_FAILURE;
     }
-    std::string arg = argv[1];
+    std::string_view arg = argv[1];
     if (arg != "--upper" && arg != "--lower" && arg != "--lcase" && arg != "--ucase") {
         std::cerr << "use: --upper, --lower, --lcase, --ucase" << std::endl;
         return EXIT_FAILURE;
@@ -36,12 +36,13 @@ int main(int argc, char **argv) {
     stream << std::cin.rdbuf();
 
     if (arg == "--lcase") {
-        std::cout << apply_case(stream.str(), tolower);
+        std::cout << apply_case(stream.str(), [](unsigned char ch) { return std::tolower(ch); });
         return EXIT_SUCCESS;
     }
 
     if (arg == "--ucase") {
-        std::cout << apply_case(stream.str(), toupper);
+        std::cout << apply_case(stream.str(), [](unsigned char ch) { return std::toupper(ch); });
+
         return EXIT_SUCCESS;
     }
 
