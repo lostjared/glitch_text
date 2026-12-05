@@ -18,7 +18,7 @@ std::string twistCase(bool start, std::string_view data) {
     return text;
 }
 
-template <typename F> std::string apply_case(const std::string &text, F f) {
+template <typename F> std::string apply_case(const std::string_view text, F f) {
     std::string out_text;
     for (const auto &ch : text) {
         out_text += f(static_cast<unsigned char>(ch));
