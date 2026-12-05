@@ -12,9 +12,9 @@ int main(int argc, char **argv) {
         if (std::string(argv[1]) == "--cpp") {
             std::ostringstream stream;
             stream << std::cin.rdbuf();
-            std::cout << "std::array<unsigned char, " << stream.str().length() + 1 << "> arr {";
+            std::cout << "unsigned char arr[] = {";
             for (unsigned char ch : std::views::all(stream.str())) {
-                std::cout << "0x" << std::format("{:02X}", ch) << ",";
+                std::cout << "0x" << std::format("{:02X}", static_cast<unsigned char>(ch)) << ",";
             }
             std::cout << "0x0};\n";
             return EXIT_SUCCESS;

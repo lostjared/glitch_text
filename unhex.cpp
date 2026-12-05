@@ -2,32 +2,29 @@
 #include <cstdlib>
 #include <iostream>
 #include <optional>
-#include <sstream>
 #include <string>
+#include <charconv>
+#include <string_view>
+#include <ranges>
 
-std::optional<unsigned int> unhex(const std::string &text) {
+std::optional<unsigned int> unhex(std::string_view text) {
     if (!text.starts_with("0x") && !text.starts_with("0X"))
         return std::nullopt;
-    std::string hex_code = text.substr(2);
-    errno = 0;
-    char *ptr = nullptr;
-    long val = std::strtol(hex_code.c_str(), &ptr, 16);
-    if (errno == ERANGE || ptr == hex_code.c_str() || *ptr != '\0' || val < 0 || val > 0xFF) {
-        std::cerr << "Invalid Hex byte" << std::endl;
-        return std::nullopt;
-    }
-    return static_cast<unsigned int>(val);
+    text.remove_prefix(2);
+    unsigned int v = 0;
+    auto [c, ec] = std::from_chars(text.data(), text.data() + text.size(), v, 16);
+    if(ec != std::errc{} || c != text.data() + text.size() || v > 0xFF)
+	    return std::nullopt;
+    return v;
 }
 
 int main(void) {
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
     std::string token;
-    while (std::cin >> token) {
-        auto undo = unhex(token);
-        if (undo) {
-            std::cout << static_cast<char>(*undo);
-        }
+    for(const auto &token : std::views::istream<std::string>(std::cin)) {
+	    if(auto value = unhex(token))
+		    std::cout.put(static_cast<char>(*value));
     }
     return EXIT_SUCCESS;
 }

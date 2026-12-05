@@ -2,25 +2,48 @@
 #include <cctype>
 #include <chrono>
 #include <cstdlib>
-#include <errno.h>
 #include <iostream>
-#include <random>
 #include <ranges>
-#include <sstream>
 #include <string>
 #include <string_view>
 #include <thread>
 #include <vector>
 
-void echo_text(std::string_view text, const std::size_t delayUs, const std::size_t chunkSize) {
-    for (std::size_t i = 0; i < text.size(); i += chunkSize) {
-        std::string_view slice = text.substr(i, chunkSize);
-        std::cout.write(slice.data(), static_cast<std::streamsize>(slice.size()));
+void echo_chunk(const std::string &text) {
+    for (auto c : text | std::views::chunk(16)) {
+        std::cout.write(std::ranges::data(c), static_cast<std::streamsize>(std::ranges::size(c)));
         std::cout.flush();
-        if (delayUs > 0) {
-            std::this_thread::sleep_for(std::chrono::microseconds(delayUs));
+    }
+    std::cout.put(' ');
+}
+
+void echo_text(std::vector<std::string> &v, const std::size_t delay) {
+    for (auto &i : v) {
+        echo_chunk(i);
+        if (delay > 0)
+            std::this_thread::sleep_for(std::chrono::microseconds(delay));
+    }
+}
+
+std::vector<std::string> split_words(std::istream &in) {
+    std::string word;
+    std::vector<std::string> v;
+    char c;
+    while (in.get(c)) {
+        unsigned char ch = static_cast<unsigned char>(c);
+        if (isalnum(ch)) {
+            word += ch;
+        } else {
+            if (word.length() > 0) {
+                v.push_back(word);
+                word.clear();
+            }
         }
     }
+    if (!word.empty()) {
+        v.push_back(word);
+    }
+    return v;
 }
 
 int main(int argc, char **argv) {
@@ -28,22 +51,10 @@ int main(int argc, char **argv) {
         std::cerr << "Use: " << argv[0] << " delay" << std::endl;
         return EXIT_FAILURE;
     }
-    char *ptr = nullptr;
-    errno = 0;
-    long val = std::strtol(argv[1], &ptr, 10);
-    if (errno == ERANGE || ptr == argv[1] || *ptr != '\0' || val < 0) {
-        std::cerr << "Error converting to string from integer." << std::endl;
-        return EXIT_FAILURE;
-    }
-    std::ostringstream stream;
-    stream << std::cin.rdbuf();
-    static char outBuffer[65536];
-    std::cout.rdbuf()->pubsetbuf(outBuffer, sizeof(outBuffer));
-    std::string output_text = stream.str();
-
+    auto val = std::stoi(argv[1]);
+    auto words = split_words(std::cin);
     while (1) {
-        echo_text(output_text, val, 16);
+        echo_text(words, static_cast<std::size_t>(val));
     }
-
     return EXIT_SUCCESS;
 }

@@ -13,35 +13,34 @@
 #include <vector>
 
 std::string twistCase(bool &start, std::string_view v) {
-	std::string text;
-	for(auto &ch : v) {
-			unsigned char c = static_cast<unsigned char>(ch);
-			if(start)
-				text += toupper(c);
-			else
-				text += tolower(c);
-			if(isalpha(c))
-				start = !start;
-	}
-     	return text;
+    std::string text;
+    for (auto &ch : v) {
+        unsigned char c = static_cast<unsigned char>(ch);
+        if (start)
+            text += toupper(c);
+        else
+            text += tolower(c);
+        if (isalpha(c))
+            start = !start;
+    }
+    return text;
 }
 
 void echo_chunk(const std::string &text) {
-	for(std::size_t i = 0; i < text.size(); i += 16) {
-		std::string chunk = text.substr(i, 16);
-		std::cout.write(chunk.data(), static_cast<std::streamsize>(chunk.size()));
-		std::cout.flush();
-	}
-	std::cout << " ";
+    for (auto c : text | std::views::chunk(16)) {
+        std::cout.write(std::ranges::data(c), static_cast<std::streamsize>(std::ranges::size(c)));
+        std::cout.flush();
+    }
+    std::cout.put(' ');
 }
 
 void echo_text(bool lead, std::vector<std::string> &v, const std::size_t delay) {
-	for (auto &i : v) {
-		std::string buf = twistCase(lead, i);
-		echo_chunk(buf);
-		if(delay > 0)
-			std::this_thread::sleep_for(std::chrono::microseconds(delay));
-	}
+    for (auto &i : v) {
+        std::string buf = twistCase(lead, i);
+        echo_chunk(buf);
+        if (delay > 0)
+            std::this_thread::sleep_for(std::chrono::microseconds(delay));
+    }
 }
 
 std::vector<std::string> split_words(std::istream &in) {
