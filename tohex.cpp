@@ -21,9 +21,8 @@ int main(int argc, char **argv) {
             return EXIT_FAILURE;
         }
     } else {
-        std::ostringstream stream;
-        stream << std::cin.rdbuf();
-        for (unsigned char ch : std::views::all(stream.str())) {
+        char ch;
+        while (std::cin.get(ch)) {
             std::cout << "0x" << std::format("{:02X}", ch) << " ";
         }
     }

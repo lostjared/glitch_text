@@ -4,7 +4,6 @@
 void streamSkipSpace(std::istream &in, std::ostream &out) {
     char ch = '\0';
     bool inSpace = false;
-
     while (in.get(ch)) {
         if (ch == ' ' || ch == '\n' || ch == '\r' || ch == '\t') {
             if (!inSpace) {
