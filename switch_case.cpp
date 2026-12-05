@@ -1,8 +1,8 @@
 #include <cctype>
 #include <cstdlib>
 #include <iostream>
+#include <ranges>
 #include <sstream>
-
 std::string twistCase(bool start, std::string_view data) {
     std::string text;
     text.reserve(data.size());
@@ -19,11 +19,7 @@ std::string twistCase(bool start, std::string_view data) {
 }
 
 template <typename F> std::string apply_case(const std::string_view text, F f) {
-    std::string out_text;
-    for (const auto &ch : text) {
-        out_text += f(static_cast<unsigned char>(ch));
-    }
-    return out_text;
+    return text | std::views::transform([&](unsigned char ch) { return static_cast<char>(f(ch)); }) | std::ranges::to<std::string>();
 }
 
 int main(int argc, char **argv) {
