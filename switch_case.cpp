@@ -6,19 +6,24 @@
 #include <string>
 #include <string_view>
 
-std::string twistCase(bool start, std::string_view data) {
-    std::string text;
-    text.reserve(data.size());
-    for (unsigned char ch : data) {
-        text += static_cast<char>(start ? std::toupper(ch) : std::tolower(ch));
-        if (std::isalpha(ch))
+void twistCase(bool start, std::istream &in, std::ostream &out) {
+    char ch;
+    while (in.get(ch)) {
+        unsigned char c = static_cast<unsigned char>(ch);
+        out.put(static_cast<char>(start ? std::toupper(c) : std::tolower(c)));
+        if (std::isalpha(c))
             start = !start;
     }
-    return text;
 }
 
 template <typename F> std::string apply_case(const std::string_view text, F f) {
     return text | std::views::transform([&](unsigned char ch) { return static_cast<char>(f(ch)); }) | std::ranges::to<std::string>();
+}
+
+template <typename F> void apply_case_stream(std::istream &in, std::ostream &out, F f) {
+    auto chars = std::ranges::subrange(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>());
+
+    std::ranges::copy(chars | std::views::transform([&](unsigned char ch) { return static_cast<char>(f(ch)); }), std::ostreambuf_iterator<char>(out));
 }
 
 int main(int argc, char **argv) {
@@ -32,20 +37,15 @@ int main(int argc, char **argv) {
         return EXIT_FAILURE;
     }
 
-    std::ostringstream stream;
-    stream << std::cin.rdbuf();
-
     if (arg == "--lcase") {
-        std::cout << apply_case(stream.str(), [](unsigned char ch) { return std::tolower(ch); });
+        apply_case_stream(std::cin, std::cout, [](unsigned char ch) { return std::tolower(ch); });
         return EXIT_SUCCESS;
     }
 
     if (arg == "--ucase") {
-        std::cout << apply_case(stream.str(), [](unsigned char ch) { return std::toupper(ch); });
-
+        apply_case_stream(std::cin, std::cout, [](unsigned char ch) { return std::toupper(ch); });
         return EXIT_SUCCESS;
     }
-
-    std::cout << twistCase(arg == "--upper", stream.str());
+    twistCase(arg == "--upper", std::cin, std::cout);
     return EXIT_SUCCESS;
 }
