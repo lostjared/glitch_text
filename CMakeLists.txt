@@ -13,8 +13,9 @@ add_executable(output-text output-text.cpp)
 add_executable(unhex-text unhex.cpp)
 add_executable(skip-space skip.cpp)
 add_executable(shuffle-text shuffle.cpp)
+add_executable(minify-text minify.cpp)
 include(GNUInstallDirs)
-install(TARGETS twist-app scramble rev-text switch-case to-hex output-text unhex-text skip-space shuffle-text
+install(TARGETS twist-app scramble rev-text switch-case to-hex output-text unhex-text skip-space shuffle-text minify-text
     RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
 )
 
